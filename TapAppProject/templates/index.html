@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TapApp</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+  <body>
+    <div style="display: none;">{% csrf_token %}</div>
+    
+    <nav>
+      <div class="container">
+        <h1 class="logo">ƬΛP</h1>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search" />
+        </div>
+        <div class="nav-icons">
+          <i class="fas fa-home"></i>
+          <i class="fas fa-bell"></i>
+          <div class="profile-pic" id="user-profile-btn">
+            <img src="{% static 'images/main-profile.jpg' %}" alt="Profile" />
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="post-feed">
+        <div class="create-post-card">
+          <div class="profile-pic">
+            <img id="current-user-pic" src="{% static 'images/main-profile.jpg' %}" alt="Profile" />
+          </div>
+          <input type="text" placeholder="Share a thought..." id="new-post-input" />
+          <button class="btn btn-primary" id="create-post-btn">Post</button>
+        </div>
+
+        <p id="loading-message">Loading posts...</p>
+      </div>
+
+      <div class="sidebar-right">
+        <div class="profile-card" id="user-profile-display">
+          <div class="profile-pic large">
+            <img id="my-profile-pic" src="{% static 'images/main-profile.jpg' %}" alt="Jane Smith" />
+          </div>
+          <h4 id="my-username">...</h4>
+          <p class="muted-text" id="my-handle">@...</p>
+          <div class="profile-stats">
+            <p><strong id="my-posts-count">...</strong> Posts</p>
+            <p><strong id="my-followers-count">...</strong> Followers</p>
+            <p><strong id="my-following-count">...</strong> Following</p>
+          </div>
+        </div>
+
+        <div class="suggestions-card">
+          <h4>Suggestions for you</h4>
+          <div class="suggestion-list" id="suggestions-list">
+            <p class="muted-text">Fetching suggestions...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <script src="{% static 'app.js' %}"></script>
+  </body>
+</html>
